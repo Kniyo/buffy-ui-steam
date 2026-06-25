@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Buffy UI Steam Assets</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: Arial, Helvetica, sans-serif;
+        background: #171717;
+        color: #f4f4f4;
+      }
+
+      body {
+        margin: 0;
+        padding: 28px;
+      }
+
+      h1 {
+        margin: 0 0 8px;
+        font-size: 28px;
+      }
+
+      p {
+        margin: 0 0 24px;
+        color: #bdbdbd;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+        gap: 16px;
+      }
+
+      .tile {
+        background: #242424;
+        border: 2px solid #3a3a3a;
+        padding: 10px;
+      }
+
+      img {
+        display: block;
+        width: 100%;
+        image-rendering: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Buffy UI Steam Assets</h1>
+    <p>Public static files for Steam Inventory item icons.</p>
+    <div class="grid" id="grid"></div>
+    <script>
+      const files = [
+        "theme-market-mint-200.png",
+        "theme-ticket-glow-200.png",
+        "theme-velvet-static-200.png",
+        "theme-prism-seal-200.png",
+        "theme-black-ice-200.png",
+        "theme-rosewater-dream-200.png",
+        "theme-uranium-200.png",
+        "theme-cherry-signal-200.png",
+        "theme-mushroom-cabinet-200.png",
+        "theme-sun-dragon-200.png",
+        "theme-spirit-bone-200.png",
+        "theme-wild-electric-moss-200.png"
+      ];
+
+      const grid = document.querySelector("#grid");
+      for (const file of files) {
+        const tile = document.createElement("a");
+        tile.className = "tile";
+        tile.href = `items/${file}`;
+        const img = document.createElement("img");
+        img.src = `items/${file}`;
+        img.alt = file;
+        tile.append(img);
+        grid.append(tile);
+      }
+    </script>
+  </body>
+</html>
